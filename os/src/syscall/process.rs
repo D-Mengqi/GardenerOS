@@ -1,3 +1,5 @@
+use crate::timer::get_time_ms;
+
 use crate::task::{
     suspend_current_and_run_next,
     exit_current_and_run_next,
@@ -13,3 +15,8 @@ pub fn sys_yield() -> isize {
     suspend_current_and_run_next();
     0
 }
+
+pub fn sys_get_time() -> isize {
+    get_time_ms() as isize
+}
+
