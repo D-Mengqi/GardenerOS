@@ -44,3 +44,5 @@ pub fn rust_main() -> ! {
 
 #![feature(alloc_error_handler)]
 
+#[macro_use]
+extern crate bitflags;
