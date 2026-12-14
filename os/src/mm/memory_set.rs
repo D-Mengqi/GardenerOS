@@ -25,7 +25,7 @@ extern "C" {
     fn erodata();
     fn sdata();
     fn edata();
-    fn sbss_with_stack();
+    fn sbss();
     fn ebss();
     fn ekernel();
     fn strampoline();
@@ -117,7 +117,7 @@ impl MemorySet {
         println!(".text [{:#x}, {:#x})", stext as *const () as usize, etext as *const () as usize);
         println!(".rodata [{:#x}, {:#x})", srodata as *const () as usize, erodata as *const () as usize);
         println!(".data [{:#x}, {:#x})", sdata as *const () as usize, edata as *const () as usize);
-        println!(".bss [{:#x}, {:#x})", sbss_with_stack as *const () as usize, ebss as *const () as usize);
+        println!(".bss [{:#x}, {:#x})", sbss as *const () as usize, ebss as *const () as usize);
         println!("mapping .text section");
         memory_set.push(MapArea::new(
             (stext as *const () as usize).into(),
@@ -141,7 +141,7 @@ impl MemorySet {
         ), None);
         println!("mapping .bss section");
         memory_set.push(MapArea::new(
-            (sbss_with_stack as *const () as usize).into(),
+            (sbss as *const () as usize).into(),
             (ebss as *const () as usize).into(),
             MapType::Identical,
             MapPermission::R | MapPermission::W,

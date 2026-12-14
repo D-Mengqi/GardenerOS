@@ -1,8 +1,10 @@
-use core::arch::global_asm;
+use core::arch::{global_asm, asm};
 mod context;
 use crate::task::{
     current_user_token,
     current_trap_cx,
+    exit_current_and_run_next, 
+    suspend_current_and_run_next
 };
 
 
@@ -72,7 +74,6 @@ pub fn trap_handler() -> ! {
             panic!("Unsupported trap {:?}, stval = {:#x}!", scause.cause(), stval);
         }
     }
-    # 返回cx修改为trap_return();
     trap_return();
 }
 

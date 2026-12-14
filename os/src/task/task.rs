@@ -6,22 +6,12 @@ pub enum TaskStatus {
     Exited,
 }
 
-#[derive(Copy, Clone)]
-pub struct TaskControlBlock {
-    pub task_cx_ptr: usize,
-    pub task_status: TaskStatus,
-}
-
-impl TaskControlBlock {
-    pub fn get_task_cx_ptr2(&self) -> *const usize {
-        &self.task_cx_ptr as *const usize
-    }
-}
 
 use crate::mm::{MemorySet, MapPermission, PhysPageNum, KERNEL_SPACE, VirtAddr};
 use crate::trap::{TrapContext, trap_handler};
 use crate::config::{TRAP_CONTEXT, kernel_stack_position};
 use super::TaskContext;
+
 
 pub struct TaskControlBlock {
     pub task_status: TaskStatus,
@@ -31,6 +21,7 @@ pub struct TaskControlBlock {
     #[allow(dead_code)]
     pub base_size: usize,
 }
+
 
 impl TaskControlBlock {
     pub fn get_trap_cx(&self) -> &'static mut TrapContext {
