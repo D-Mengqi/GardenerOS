@@ -2,6 +2,7 @@
 #![no_main]
 
 use core::arch::global_asm;
+extern crate alloc;
 
 #[macro_use]
 mod console;
@@ -13,6 +14,7 @@ mod loader;
 mod config;
 mod task;
 mod timer;
+mod mm;
 
 global_asm!(include_str!("entry.asm"));
 global_asm!(include_str!("link_app.S"));
@@ -36,5 +38,9 @@ pub fn rust_main() -> ! {
     trap::enable_timer_interrupt();
     timer::set_next_trigger();
     task::run_first_task();
+    mm::init();
     panic!("Unreachable in rust_main!");
 }
+
+#![feature(alloc_error_handler)]
+
