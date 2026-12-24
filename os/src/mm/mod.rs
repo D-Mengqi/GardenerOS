@@ -5,7 +5,12 @@ mod frame_allocator;
 mod memory_set;
 
 use page_table::{PageTable,PTEFlags};
-pub use page_table::{PageTableEntry, translated_byte_buffer};
+pub use page_table::{
+    PageTableEntry,
+    translated_byte_buffer,
+    translated_str,
+    translated_refmut,
+};
 use address::{VPNRange, StepByOne};
 pub use address::{PhysAddr, VirtAddr, PhysPageNum, VirtPageNum};
 pub use frame_allocator::{FrameTracker, frame_alloc};
@@ -20,4 +25,3 @@ pub fn init() {
  //   frame_allocator::frame_allocator_test();
     KERNEL_SPACE.exclusive_access().activate();
 }
-
